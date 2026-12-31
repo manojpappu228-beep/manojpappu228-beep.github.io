@@ -3,151 +3,419 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pappu Manoj Kumar Reddy</title>
+  <title>Pappu Manoj Kumar Reddy | Data Engineering &amp; Analytics</title>
   <style>
+    :root {
+      --bg: #101010;
+      --surface: #141414;
+      --border: #242424;
+      --text: #f5f5f5;
+      --muted: #a3a3a3;
+      --accent: #a476ff;
+      --accent-soft: rgba(164, 118, 255, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      background: #ffffff;
-      color: #1f2328;
-      line-height: 1.6;
-      max-width: 720px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      max-width: 960px;
       margin: 0 auto;
-      padding: 40px 20px 60px;
+      padding: 0 24px;
     }
-    h1 {
-      font-size: 28px;
-      margin-bottom: 4px;
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(16, 16, 16, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #ffffff12;
     }
-    .role {
-      color: #57606a;
-      font-size: 16px;
-      margin-bottom: 16px;
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+    .brand {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text);
+      text-decoration: none;
     }
     .nav-links {
-      margin-bottom: 32px;
-      font-size: 15px;
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
     }
     .nav-links a {
-      color: #0969da;
+      color: var(--muted);
       text-decoration: none;
-      margin-right: 16px;
+      transition: color 0.18s ease;
     }
-    .nav-links a:hover {
-      text-decoration: underline;
+    .nav-links a:hover { color: var(--accent); }
+
+    header {
+      padding: 84px 0 64px;
+      animation: fadeUp 0.5s ease-out both;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+    .summary {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 640px;
+      margin-bottom: 28px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: transform 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .btn.primary {
+      background: var(--accent);
+      color: #101010;
+      border-color: var(--accent);
+    }
+    .btn.primary:hover { opacity: 0.9; }
+
+    section {
+      padding: 52px 0;
+      border-top: 1px solid #ffffff12;
+      opacity: 0;
+      animation: fadeUp 0.55s ease-out forwards;
+    }
+    section:nth-of-type(1) { animation-delay: 0.1s; }
+    section:nth-of-type(2) { animation-delay: 0.2s; }
+    section:nth-of-type(3) { animation-delay: 0.3s; }
+
+    .section-label {
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 6px;
     }
     h2 {
-      font-size: 18px;
-      margin-top: 32px;
-      margin-bottom: 12px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid #d0d7de;
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 24px;
+      letter-spacing: -0.01em;
     }
-    p {
-      margin-bottom: 14px;
+
+    .skills-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
-    ul {
-      padding-left: 20px;
-      margin-bottom: 14px;
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
-    li {
+    details:hover {
+      border-color: rgba(164, 118, 255, 0.55);
+      transform: translateY(-1px);
+    }
+    summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 20px;
+      font-weight: 500;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      color: var(--accent);
+      font-size: 20px;
+      font-weight: 400;
+      transition: transform 0.2s ease;
+    }
+    details[open] summary::after {
+      content: "−";
+    }
+    details ul {
+      padding: 0 20px 16px 38px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    details li { margin-bottom: 4px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(164, 118, 255, 0.55);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
       margin-bottom: 8px;
     }
-    .project {
-      margin-bottom: 18px;
-    }
-    .project-title {
+    .card h3 {
+      font-size: 19px;
       font-weight: 600;
-      font-size: 16px;
+      margin-bottom: 8px;
     }
-    .project-title a {
-      color: #0969da;
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .card a.repo-link {
+      display: inline-block;
+      margin-top: 18px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
       text-decoration: none;
     }
-    .project-title a:hover {
-      text-decoration: underline;
-    }
-    .project p {
-      margin: 4px 0 0;
-      color: #424a53;
-    }
-    footer {
-      margin-top: 48px;
-      padding-top: 16px;
-      border-top: 1px solid #d0d7de;
+    .card a.repo-link:hover { text-decoration: underline; }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
       font-size: 14px;
-      color: #57606a;
+      color: var(--muted);
+    }
+    .info-list strong { color: var(--text); display: block; }
+    .cert-list {
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .cert-list li { margin-bottom: 8px; }
+
+    footer {
+      padding: 36px 0;
+      border-top: 1px solid #ffffff12;
+      color: #737373;
+      font-size: 14px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
     footer a {
-      color: #0969da;
+      color: var(--muted);
       text-decoration: none;
+      transition: color 0.18s ease;
     }
-    footer a:hover {
-      text-decoration: underline;
+    footer a:hover { color: var(--accent); }
+
+    @media (max-width: 600px) {
+      .nav-links { gap: 14px; font-size: 13px; }
+      header { padding: 56px 0 44px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      section { opacity: 1; }
     }
   </style>
 </head>
 <body>
 
-  <h1>Pappu Manoj Kumar Reddy</h1>
-  <div class="role">B.Tech CSE Student at MITS, Madanapalle</div>
-
-  <div class="nav-links">
-    <a href="https://www.linkedin.com/in/pappu-manoj-kumar-reddy-1372b0389" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="https://github.com/manojpappu228-beep" target="_blank" rel="noopener">GitHub</a>
-    <a href="https://github.com/manojpappu228-beep/student-tracker" target="_blank" rel="noopener">Student Tracker Repo</a>
-  </div>
-
-  <h2>About</h2>
-  <p>
-    I am a Computer Science student focusing on data engineering and analytics. I work with Python, SQL, Power BI, and Excel to clean raw datasets, write queries, and build basic reports. Outside coursework, I experiment with Copilot Studio, AI agents, local Ollama models, Git/GitHub, Linux, and networking basics. I am looking for data engineering and analytics internships.
-  </p>
-
-  <h2>Core Skills</h2>
-  <ul>
-    <li>Microsoft Fabric</li>
-    <li>Databricks</li>
-    <li>SQL / Azure SQL</li>
-    <li>Python &amp; Pandas</li>
-  </ul>
-
-  <h2>Projects</h2>
-  <div class="project">
-    <div class="project-title">
-      <a href="https://github.com/manojpappu228-beep/student-tracker" target="_blank" rel="noopener">Student Expense &amp; Study Habit Tracker</a>
+  <nav>
+    <div class="container nav-inner">
+      <a href="#home" class="brand">Manoj Kumar Reddy</a>
+      <div class="nav-links">
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
     </div>
-    <p>
-      Cleans daily student expense and study logs using Python (Pandas) by removing duplicates and missing rows, then runs SQL (SQLite) queries for spending and study-hour summaries. Outputs a clean CSV ready for Power BI.
-    </p>
+  </nav>
+
+  <div class="container">
+    <header id="home">
+      <div class="eyebrow">Hi, I'm Pappu Manoj Kumar Reddy</div>
+      <h1>Data Engineering &amp; Analytics</h1>
+      <p class="summary">
+        B.Tech CSE student at MITS, Madanapalle (2029, CGPA: 7.3). I build data pipelines, SQL analytics workflows, and Power BI / Excel dashboards alongside Copilot Studio, AI agents, and local Ollama setups. Experienced with Git/GitHub, Linux, and networking basics. Looking for Data Engineering and Analytics internships.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://www.linkedin.com/in/pappu-manoj-kumar-reddy-1372b0389" target="_blank" rel="noopener">LinkedIn Profile</a>
+        <a class="btn" href="https://github.com/manojpappu228-beep" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://github.com/manojpappu228-beep/student-tracker" target="_blank" rel="noopener">Student Tracker Repo</a>
+      </div>
+    </header>
+
+    <section id="skills">
+      <div class="section-label">Core Skills</div>
+      <h2>What I work with</h2>
+      <div class="skills-list">
+        <details open>
+          <summary>Microsoft Fabric</summary>
+          <ul>
+            <li>Lakehouse architecture &amp; OneLake</li>
+            <li>DP-700 Microsoft Learn modules completed</li>
+            <li>Applied Skill: Implement a Lakehouse with Microsoft Fabric</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Databricks</summary>
+          <ul>
+            <li>Databricks course completed (certificate uploaded to LinkedIn)</li>
+            <li>Currently exploring notebooks &amp; lakehouse basics</li>
+          </ul>
+        </details>
+        <details>
+          <summary>SQL / Azure SQL</summary>
+          <ul>
+            <li>Analytical queries, joins &amp; aggregations</li>
+            <li>SQLite summary workflows</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Python &amp; Pandas</summary>
+          <ul>
+            <li>Data cleaning, deduplication &amp; missing-value handling</li>
+            <li>CSV export pipelines for Power BI</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-label">Projects</div>
+      <h2>Selected Work</h2>
+      <div class="grid" style="margin-bottom: 22px;">
+        <div class="card">
+          <div>
+            <span class="badge">Data Pipeline</span>
+            <h3>Student Expense &amp; Study Habit Tracker</h3>
+            <p>Cleans daily student expense and study logs using Python (Pandas) by removing duplicates and missing rows, then runs SQL (SQLite) queries for spending and study-hour summaries. Outputs a clean CSV ready for Power BI.</p>
+          </div>
+          <a class="repo-link" href="https://github.com/manojpappu228-beep/student-tracker" target="_blank" rel="noopener">View Repository &rarr;</a>
+        </div>
+        <div class="card">
+          <div>
+            <span class="badge">Live on GitHub Pages</span>
+            <h3>Personal Portfolio Website</h3>
+            <p>Dark-minimal portfolio page hosted on GitHub Pages highlighting my core skills, education, certifications, and data engineering work.</p>
+          </div>
+          <a class="repo-link" href="https://github.com/manojpappu228-beep/webapp1" target="_blank" rel="noopener">View Source &rarr;</a>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Education</h3>
+          <ul class="info-list">
+            <li>
+              <strong>B.Tech, Computer Science &amp; Engineering</strong>
+              Madanapalle Institute of Technology &amp; Science (MITS), Expected 2029 (CGPA: 7.3)
+            </li>
+            <li>
+              <strong>Intermediate (MPC)</strong>
+              June 2023 – March 2025 (636 / 1000, 63.6%)
+            </li>
+            <li>
+              <strong>SSC</strong>
+              Chaitanya Childrens Academy EM HS, B Kothakota, Annamayya (437 / 600, 72.8%)
+            </li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Certifications</h3>
+          <ul class="cert-list">
+            <li>Implement a Lakehouse with Microsoft Fabric (Applied Skill)</li>
+            <li>Databricks Course Certificate</li>
+            <li>The Joy of Computing using Python (NPTEL)</li>
+            <li>Exploratory Data Analysis — Accenture (AI Ascend)</li>
+            <li>Digital 101 (30 Hours) — Data Acquisition &amp; Visualization</li>
+            <li>Microsoft Learn DP-700 modules completed</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-label">Contact</div>
+      <h2>Connect with me</h2>
+      <p class="summary" style="margin-bottom: 20px;">
+        Open to Data Engineering and Analytics internships. Reach out directly on LinkedIn or check my code on GitHub.
+      </p>
+      <a class="btn primary" href="https://www.linkedin.com/in/pappu-manoj-kumar-reddy-1372b0389" target="_blank" rel="noopener">
+        linkedin.com/in/pappu-manoj-kumar-reddy-1372b0389
+      </a>
+    </section>
   </div>
-
-  <div class="project">
-    <div class="project-title">
-      <a href="https://github.com/manojpappu228-beep/webapp1" target="_blank" rel="noopener">Personal Page</a>
-    </div>
-    <p>
-      Simple static HTML and CSS page hosted on GitHub Pages with my education, skills, certificates, and project links.
-    </p>
-  </div>
-
-  <h2>Education</h2>
-  <ul>
-    <li><strong>B.Tech, Computer Science &amp; Engineering</strong> — Madanapalle Institute of Technology &amp; Science (MITS), Expected 2029 (CGPA: 7.3)</li>
-    <li><strong>Intermediate (MPC)</strong> — June 2023 to March 2025 (636 / 1000, 63.6%)</li>
-    <li><strong>SSC</strong> — Chaitanya Childrens Academy EM HS, B Kothakota, Annamayya, June 2022 to April 2023 (437 / 600, 72.8%)</li>
-  </ul>
-
-  <h2>Certifications</h2>
-  <ul>
-    <li>Implement a Lakehouse with Microsoft Fabric — Microsoft Applied Skill</li>
-    <li>Databricks Certification — Data Engineering Foundations</li>
-    <li>The Joy of Computing using Python — NPTEL</li>
-    <li>Exploratory Data Analysis — Accenture (AI Ascend)</li>
-    <li>Digital 101 (30 Hours) — Data Acquisition, Processing &amp; Visualization</li>
-    <li>Microsoft Learn DP-700 modules completed</li>
-  </ul>
 
   <footer>
-    LinkedIn: <a href="https://www.linkedin.com/in/pappu-manoj-kumar-reddy-1372b0389" target="_blank" rel="noopener">linkedin.com/in/pappu-manoj-kumar-reddy-1372b0389</a>
+    <div class="container footer-inner">
+      <span>&copy; 2026 Pappu Manoj Kumar Reddy</span>
+      <div style="display: flex; gap: 20px;">
+        <a href="https://www.linkedin.com/in/pappu-manoj-kumar-reddy-1372b0389" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/manojpappu228-beep" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
   </footer>
 
 </body>
