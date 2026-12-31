@@ -2,7 +2,7 @@
 
 Personal portfolio website showcasing my education, certifications, core skills, and projects in Data Engineering, Analytics, and AI.
 
-**Live Site:** [manojpappu228-beep.github.io/webapp1](https://manojpappu228-beep.github.io/webapp1/)
+**Live Site:** [manojpappu228-beep.github.io](https://manojpappu228-beep.github.io/)
 
 ## Features
 - Single-file HTML & CSS setup with zero build steps
