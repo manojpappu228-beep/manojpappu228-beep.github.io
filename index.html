@@ -1,375 +1,154 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NovaCart - E-Commerce</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #f7f7f8;
-            color: #171717;
-        }
-
-        /* Navbar */
-        nav {
-            height: 70px;
-            background: white;
-            border-bottom: 1px solid #e5e5e5;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 7%;
-            position: sticky;
-            top: 0;
-            z-index: 10;
-        }
-
-        .logo {
-            font-size: 23px;
-            font-weight: 700;
-        }
-
-        .logo span {
-            color: #2563eb;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 28px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: #444;
-            font-size: 14px;
-        }
-
-        .nav-links a:hover {
-            color: #2563eb;
-        }
-
-        .cart {
-            background: #111;
-            color: white;
-            border: none;
-            padding: 10px 16px;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-
-        /* Hero */
-        .hero {
-            max-width: 1200px;
-            margin: 55px auto;
-            padding: 55px;
-            border-radius: 18px;
-            background: #111827;
-            color: white;
-        }
-
-        .hero h1 {
-            font-size: 44px;
-            max-width: 600px;
-            margin-bottom: 15px;
-        }
-
-        .hero p {
-            color: #d1d5db;
-            margin-bottom: 25px;
-            max-width: 500px;
-            line-height: 1.6;
-        }
-
-        .shop-btn {
-            border: none;
-            background: white;
-            color: #111;
-            padding: 12px 20px;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        /* Main */
-        .container {
-            max-width: 1200px;
-            margin: auto;
-            padding: 0 20px 60px;
-        }
-
-        .top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 25px;
-        }
-
-        .top h2 {
-            font-size: 25px;
-        }
-
-        #search {
-            width: 240px;
-            padding: 11px 14px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            outline: none;
-        }
-
-        /* Products */
-        .products {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-        }
-
-        .product {
-            background: white;
-            border: 1px solid #e5e5e5;
-            border-radius: 12px;
-            overflow: hidden;
-            transition: 0.2s;
-        }
-
-        .product:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
-        }
-
-        .product img {
-            width: 100%;
-            height: 210px;
-            object-fit: cover;
-        }
-
-        .info {
-            padding: 16px;
-        }
-
-        .category {
-            color: #777;
-            font-size: 12px;
-            margin-bottom: 7px;
-        }
-
-        .info h3 {
-            font-size: 16px;
-            margin-bottom: 10px;
-        }
-
-        .price {
-            font-size: 18px;
-            font-weight: bold;
-            margin-bottom: 14px;
-        }
-
-        .add {
-            width: 100%;
-            padding: 10px;
-            border: none;
-            border-radius: 7px;
-            background: #2563eb;
-            color: white;
-            cursor: pointer;
-        }
-
-        .add:hover {
-            background: #1d4ed8;
-        }
-
-        /* Footer */
-        footer {
-            background: white;
-            border-top: 1px solid #e5e5e5;
-            text-align: center;
-            padding: 25px;
-            color: #777;
-            font-size: 13px;
-        }
-
-        /* Responsive */
-        @media (max-width: 900px) {
-            .products {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .nav-links {
-                display: none;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .hero {
-                margin: 25px 15px;
-                padding: 35px 25px;
-            }
-
-            .hero h1 {
-                font-size: 32px;
-            }
-
-            .top {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 15px;
-            }
-
-            #search {
-                width: 100%;
-            }
-
-            .products {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pappu Manoj Kumar Reddy</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: #ffffff;
+      color: #1f2328;
+      line-height: 1.6;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+    h1 {
+      font-size: 28px;
+      margin-bottom: 4px;
+    }
+    .role {
+      color: #57606a;
+      font-size: 16px;
+      margin-bottom: 16px;
+    }
+    .nav-links {
+      margin-bottom: 32px;
+      font-size: 15px;
+    }
+    .nav-links a {
+      color: #0969da;
+      text-decoration: none;
+      margin-right: 16px;
+    }
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+    h2 {
+      font-size: 18px;
+      margin-top: 32px;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #d0d7de;
+    }
+    p {
+      margin-bottom: 14px;
+    }
+    ul {
+      padding-left: 20px;
+      margin-bottom: 14px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    .project {
+      margin-bottom: 18px;
+    }
+    .project-title {
+      font-weight: 600;
+      font-size: 16px;
+    }
+    .project-title a {
+      color: #0969da;
+      text-decoration: none;
+    }
+    .project-title a:hover {
+      text-decoration: underline;
+    }
+    .project p {
+      margin: 4px 0 0;
+      color: #424a53;
+    }
+    footer {
+      margin-top: 48px;
+      padding-top: 16px;
+      border-top: 1px solid #d0d7de;
+      font-size: 14px;
+      color: #57606a;
+    }
+    footer a {
+      color: #0969da;
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
 </head>
-
 <body>
 
-    <!-- Navbar -->
-    <nav>
-        <div class="logo">Nova<span>Cart</span></div>
+  <h1>Pappu Manoj Kumar Reddy</h1>
+  <div class="role">B.Tech CSE Student at MITS, Madanapalle</div>
 
-        <ul class="nav-links">
-            <li><a href="#">Home</a></li>
-            <li><a href="#products">Products</a></li>
-            <li><a href="#">About</a></li>
-            <li><a href="#">Contact</a></li>
-        </ul>
+  <div class="nav-links">
+    <a href="https://www.linkedin.com/in/pappu-manoj-kumar-reddy-1372b0389" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/manojpappu228-beep" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://github.com/manojpappu228-beep/student-tracker" target="_blank" rel="noopener">Student Tracker Repo</a>
+  </div>
 
-        <button class="cart">
-            Cart (<span id="cartCount">0</span>)
-        </button>
-    </nav>
+  <h2>About</h2>
+  <p>
+    I am a Computer Science student focusing on data engineering and analytics. I work with Python, SQL, Power BI, and Excel to clean raw datasets, write queries, and build basic reports. Outside coursework, I experiment with Copilot Studio, AI agents, local Ollama models, Git/GitHub, Linux, and networking basics. I am looking for data engineering and analytics internships.
+  </p>
 
-    <!-- Hero -->
-    <section class="hero">
-        <h1>Everything you need, in one place.</h1>
-        <p>
-            Discover quality products at great prices.
-            Simple shopping, fast delivery and a better experience.
-        </p>
-        <button class="shop-btn" onclick="scrollToProducts()">
-            Shop Now
-        </button>
-    </section>
+  <h2>Core Skills</h2>
+  <ul>
+    <li>Microsoft Fabric</li>
+    <li>Databricks</li>
+    <li>SQL / Azure SQL</li>
+    <li>Python &amp; Pandas</li>
+  </ul>
 
-    <!-- Products -->
-    <main class="container" id="products">
+  <h2>Projects</h2>
+  <div class="project">
+    <div class="project-title">
+      <a href="https://github.com/manojpappu228-beep/student-tracker" target="_blank" rel="noopener">Student Expense &amp; Study Habit Tracker</a>
+    </div>
+    <p>
+      Cleans daily student expense and study logs using Python (Pandas) by removing duplicates and missing rows, then runs SQL (SQLite) queries for spending and study-hour summaries. Outputs a clean CSV ready for Power BI.
+    </p>
+  </div>
 
-        <div class="top">
-            <h2>Featured Products</h2>
-            <input
-                type="text"
-                id="search"
-                placeholder="Search products..."
-                onkeyup="searchProducts()"
-            >
-        </div>
+  <div class="project">
+    <div class="project-title">
+      <a href="https://github.com/manojpappu228-beep/webapp1" target="_blank" rel="noopener">Personal Page</a>
+    </div>
+    <p>
+      Simple static HTML and CSS page hosted on GitHub Pages with my education, skills, certificates, and project links.
+    </p>
+  </div>
 
-        <div class="products">
+  <h2>Education</h2>
+  <ul>
+    <li><strong>B.Tech, Computer Science &amp; Engineering</strong> — Madanapalle Institute of Technology &amp; Science (MITS), Expected 2029 (CGPA: 7.3)</li>
+    <li><strong>Intermediate (MPC)</strong> — June 2023 to March 2025 (636 / 1000, 63.6%)</li>
+    <li><strong>SSC</strong> — Chaitanya Childrens Academy EM HS, B Kothakota, Annamayya, June 2022 to April 2023 (437 / 600, 72.8%)</li>
+  </ul>
 
-            <div class="product">
-                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"
-                     alt="Watch">
-                <div class="info">
-                    <div class="category">Accessories</div>
-                    <h3>Classic Watch</h3>
-                    <div class="price">₹2,499</div>
-                    <button class="add" onclick="addToCart()">
-                        Add to Cart
-                    </button>
-                </div>
-            </div>
+  <h2>Certifications</h2>
+  <ul>
+    <li>Implement a Lakehouse with Microsoft Fabric — Microsoft Applied Skill</li>
+    <li>Databricks Certification — Data Engineering Foundations</li>
+    <li>The Joy of Computing using Python — NPTEL</li>
+    <li>Exploratory Data Analysis — Accenture (AI Ascend)</li>
+    <li>Digital 101 (30 Hours) — Data Acquisition, Processing &amp; Visualization</li>
+    <li>Microsoft Learn DP-700 modules completed</li>
+  </ul>
 
-            <div class="product">
-                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600"
-                     alt="Headphones">
-                <div class="info">
-                    <div class="category">Electronics</div>
-                    <h3>Wireless Headphones</h3>
-                    <div class="price">₹1,999</div>
-                    <button class="add" onclick="addToCart()">
-                        Add to Cart
-                    </button>
-                </div>
-            </div>
-
-            <div class="product">
-                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
-                     alt="Shoes">
-                <div class="info">
-                    <div class="category">Fashion</div>
-                    <h3>Urban Sneakers</h3>
-                    <div class="price">₹2,799</div>
-                    <button class="add" onclick="addToCart()">
-                        Add to Cart
-                    </button>
-                </div>
-            </div>
-
-            <div class="product">
-                <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600"
-                     alt="Camera">
-                <div class="info">
-                    <div class="category">Electronics</div>
-                    <h3>Compact Camera</h3>
-                    <div class="price">₹8,999</div>
-                    <button class="add" onclick="addToCart()">
-                        Add to Cart
-                    </button>
-                </div>
-            </div>
-
-        </div>
-    </main>
-
-    <footer>
-        © 2026 NovaCart. All rights reserved.
-    </footer>
-
-    <script>
-        let cart = 0;
-
-        function addToCart() {
-            cart++;
-            document.getElementById("cartCount").textContent = cart;
-        }
-
-        function scrollToProducts() {
-            document.getElementById("products")
-                .scrollIntoView({ behavior: "smooth" });
-        }
-
-        function searchProducts() {
-            const search = document
-                .getElementById("search")
-                .value
-                .toLowerCase();
-
-            const products = document.querySelectorAll(".product");
-
-            products.forEach(product => {
-                const name = product
-                    .querySelector("h3")
-                    .textContent
-                    .toLowerCase();
-
-                product.style.display =
-                    name.includes(search) ? "block" : "none";
-            });
-        }
-    </script>
+  <footer>
+    LinkedIn: <a href="https://www.linkedin.com/in/pappu-manoj-kumar-reddy-1372b0389" target="_blank" rel="noopener">linkedin.com/in/pappu-manoj-kumar-reddy-1372b0389</a>
+  </footer>
 
 </body>
 </html>
